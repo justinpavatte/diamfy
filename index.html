@@ -44,6 +44,14 @@ address{font-style:normal}
 .cta{margin-top:14px;display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
 .btn{padding:.72rem 1rem;border-radius:14px;text-decoration:none;font-weight:600;color:#0b0b0d;background:linear-gradient(135deg,#c7f2ff 0%,#a5eaff 100%)}
 .btn.alt{color:var(--fg);background:#171a22;border:1px solid #272b34}
+
+.hero[hidden]{display:none}
+.hero{aspect-ratio:2/1;max-height:42vh;margin:20px auto 16px}
+.mark{width:44px;height:44px;margin-bottom:4px}
+.tag{margin-bottom:12px}
+.primary{margin-top:10px}
+.grid a{color:#a5eaff}
+@media(max-width:540px){.hero{aspect-ratio:16/9;max-height:none}.container{padding-top:16px}}
 </style>
 <script type="application/ld+json">
 {
@@ -77,26 +85,13 @@ address{font-style:normal}
 <h1>diamonds for you</h1>
 <p class="tag">Decherd’s jewelry store for engagement rings, diamond jewelry, repairs, and gifts.</p>
 </header>
-<section class="hero" aria-label="Featured images">
+<div class="cta primary"><a class="btn" href="https://diamfy.jewelershowcase.com/" target="_blank" rel="noopener noreferrer">Browse Jewelry</a></div>
+<section class="hero" aria-label="Featured images" hidden>
 <div class="carousel" data-images='["Winter.png","Swirl.png","hero.png","TanzaniteRing.png","OpalDiamondHalo.png","OpalDiamondElegance.png"]'>
-<svg class="slide active" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="diamonds for you — Timeless Beauty. Exceptional Jewelry.">
-<defs>
-<radialGradient id="intro-bg"><stop stop-color="#253344"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
-<linearGradient id="intro-gem" x2="1" y2="1"><stop stop-color="#e5f7ff"/><stop offset="1" stop-color="#83cce5"/></linearGradient>
-</defs>
-<rect width="800" height="450" fill="url(#intro-bg)"/>
-<rect x="18" y="18" width="764" height="414" rx="12" fill="none" stroke="#a5eaff" stroke-opacity=".24"/>
-<g transform="translate(340 66) scale(5)" fill="none" stroke="url(#intro-gem)" stroke-linejoin="round">
-<path d="M3.5 9.5 7 3h10l3.5 6.5L12 21 3.5 9.5Z" stroke-width=".65"/>
-<path d="M7 3l5 6.5L17 3M3.5 9.5H20.5M7 3l1 6.5L12 21l4-11.5L17 3" stroke-width=".4"/>
-</g>
-<text x="400" y="255" text-anchor="middle" fill="#f4f5f7" font-family="Georgia,serif" font-size="54">diamonds for you</text>
-<path d="M310 284H490" stroke="#a5eaff" stroke-opacity=".65"/>
-<text x="400" y="325" text-anchor="middle" fill="#c7e4ef" font-family="Georgia,serif" font-size="23">Timeless Beauty. Exceptional Jewelry.</text>
-</svg>
+
 </div>
 </section>
-<div class="cta"><a class="btn" href="https://diamfy.jewelershowcase.com/" target="_blank" rel="noopener noreferrer">Browse Jewelry</a></div>
+
 <footer>
 <div class="grid"><div class="label">Address</div><address>2120 Decherd Blvd, Decherd, TN 37324</address><div class="label">Phone</div><div><a href="tel:+19319674028" rel="nofollow">(931) 967-4028</a></div></div>
 <div class="hours"><div class="label">Hours</div><table aria-label="Store hours">
@@ -109,7 +104,8 @@ address{font-style:normal}
 <script>
 (function(){
   const c=document.querySelector('.carousel');
-  const slides=[c.querySelector('.active')];
+  const slides=[];
+  const hero=c.closest('.hero');
   const sources=JSON.parse(c.dataset.images);
   let current=0;
   async function loadImages(){
@@ -127,6 +123,11 @@ address{font-style:normal}
         if(img.decode) await img.decode();
         c.appendChild(img);
         slides.push(img);
+        if(slides.length===1){
+          img.classList.add('active');
+          hero.hidden=false;
+          setInterval(advance,3000);
+        }
       }catch(error){ /* Keep the current slide if an image fails. */ }
     }
   }
@@ -142,7 +143,6 @@ address{font-style:normal}
   }
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     loadImages();
-    setInterval(advance,3000);
   }));
 })();
 </script>
