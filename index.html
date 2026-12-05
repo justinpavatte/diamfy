@@ -17,293 +17,134 @@
 <meta name="twitter:description" content="Decherd, TN jeweler for diamonds, engagement rings, repairs, and gifts serving Winchester, Tullahoma, Franklin County and Coffee County.">
 <meta name="theme-color" content="#0b0b0d">
 <style>
-:root{
-  --bg:#0b0b0d;
-  --fg:#f4f5f7;
-  --muted:#b9bec6;
-  --card:#101218;
-  --line:#242832;
-  --maxw:50rem;
-  --radius:20px;
-}
+:root{--bg:#0b0b0d;--fg:#f4f5f7;--muted:#b9bec6;--card:#101218;--line:#242832;--maxw:50rem;--radius:20px}
+*{box-sizing:border-box}
 html,body{height:100%}
-body{
-  margin:0;
-  background:radial-gradient(1100px 600px at 50% -220px,#151722 0%,#101219 35%,var(--bg) 70%);
-  color:var(--fg);
-  font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial,sans-serif;
-}
-.wrap{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-}
-.container{
-  width:100%;
-  max-width:var(--maxw);
-  padding:24px 16px 40px;
-  margin-inline:auto;
-  text-align:center;
-}
+body{margin:0;background:radial-gradient(1100px 600px at 50% -220px,#151722 0%,#101219 35%,var(--bg) 70%);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial,sans-serif}
+.wrap{min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+.container{width:100%;max-width:calc(var(--maxw) + 32px);padding:24px 16px 40px;margin-inline:auto;text-align:center}
 header{margin-top:6px}
-.mark{
-  width:58px;height:58px;
-  margin:0 auto 10px;
-  border-radius:16px;
-  background:#1b1e26;
-  display:grid;place-items:center
-}
-h1{
-  margin:6px 0 4px;
-  font-size:clamp(1.9rem,3.6vw,2.6rem);
-  text-transform:lowercase
-}
+.mark{width:58px;height:58px;margin:0 auto 10px;border-radius:16px;background:#1b1e26;display:grid;place-items:center}
+h1{margin:6px 0 4px;font-size:clamp(1.9rem,3.6vw,2.6rem);text-transform:lowercase}
 .tag{margin:2px 0 18px;color:var(--muted);font-size:.95rem}
-.hero{
-  margin:18px auto 20px;
-  width:min(100%,var(--maxw));
-  aspect-ratio:16/9;
-  max-height:64vh;
-  border-radius:var(--radius);
-  overflow:hidden
-}
-.carousel{position:relative;width:100%;height:100%}
-.carousel img,.carousel .placeholder{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;object-position:center top;
-  display:block;opacity:0;transition:opacity .6s ease;
-}
-.carousel .active{opacity:1}
-footer{
-  margin:0 auto;
-  margin-top:18px;
-  background:rgba(18,20,27,.6);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:18px 16px;
-  max-width:36rem;
-  text-align:left;
-  box-shadow:0 12px 24px rgba(0,0,0,.25)
-}
-.grid{
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:.35rem .9rem;
-  justify-items:start
-}
+.hero{margin:18px auto 20px;width:min(100%,var(--maxw));aspect-ratio:16/9;max-height:64vh;border-radius:var(--radius);overflow:hidden;background:#101218}
+.carousel{position:relative;width:100%;height:100%;isolation:isolate}
+.carousel .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;opacity:0;transition:opacity .6s ease;z-index:0}
+.carousel .active{opacity:1;z-index:1}
+.carousel .outgoing{opacity:1;z-index:0}
+@media(prefers-reduced-motion:reduce){.carousel .slide{transition:none}}
+footer{margin:18px auto 0;background:rgba(18,20,27,.6);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;max-width:calc(36rem + 34px);text-align:left;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem .9rem;justify-items:start}
 .label{color:var(--muted)}
 address{font-style:normal}
 .hours{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-.hours table{
-  width:100%;
-  border-collapse:collapse;
-  font-variant-numeric:tabular-nums
-}
-.hours td{
-  padding:.34rem 0;
-  border-bottom:1px dashed #1e222b
-}
+.hours table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:.34rem 0;border-bottom:1px dashed #1e222b}
 .hours td:first-child{color:var(--muted);width:40%}
-.cta{
-  margin-top:14px;
-  display:flex;
-  gap:.75rem;
-  flex-wrap:wrap;
-  justify-content:center
-}
-.btn{
-  padding:.72rem 1rem;
-  border-radius:14px;
-  text-decoration:none;
-  font-weight:600
-}
-.btn{
-  color:#0b0b0d;
-  background:linear-gradient(135deg,#c7f2ff 0%,#a5eaff 100%)
-}
-.btn.alt{
-  color:var(--fg);
-  background:#171a22;
-  border:1px solid #272b34
-}
+.cta{margin-top:14px;display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+.btn{padding:.72rem 1rem;border-radius:14px;text-decoration:none;font-weight:600;color:#0b0b0d;background:linear-gradient(135deg,#c7f2ff 0%,#a5eaff 100%)}
+.btn.alt{color:var(--fg);background:#171a22;border:1px solid #272b34}
 </style>
-
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "JewelryStore",
-  "name": "diamonds for you",
-  "image": "https://diamfy.com/hero.png",
-  "url": "https://diamfy.com/",
-  "telephone": "+1-931-967-4028",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "2120 Decherd Blvd",
-    "addressLocality": "Decherd",
-    "addressRegion": "TN",
-    "postalCode": "37324",
-    "addressCountry": "US"
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Monday",
-      "opens": "09:00",
-      "closes": "17:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Tuesday",
-      "opens": "09:00",
-      "closes": "17:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Wednesday",
-      "opens": "09:00",
-      "closes": "17:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Thursday",
-      "opens": "09:00",
-      "closes": "17:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Friday",
-      "opens": "09:00",
-      "closes": "17:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "00:00",
-      "closes": "00:00"
-    }
+  "@context":"https://schema.org","@type":"JewelryStore","name":"diamonds for you","image":"https://diamfy.com/hero.png","url":"https://diamfy.com/","telephone":"+1-931-967-4028",
+  "address":{"@type":"PostalAddress","streetAddress":"2120 Decherd Blvd","addressLocality":"Decherd","addressRegion":"TN","postalCode":"37324","addressCountry":"US"},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"17:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"17:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"13:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"17:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"17:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"00:00","closes":"00:00"}
   ],
-  "priceRange": "$$",
-  "description": "Local jeweler for engagement rings, diamond jewelry, repairs, and gifts in Decherd, Tennessee, serving Winchester, Tullahoma, Manchester, Sewanee, Cowan, Estill Springs, Huntland, Monteagle and nearby Franklin County and Coffee County communities.",
-  "areaServed": [
-    "Decherd, TN",
-    "Winchester, TN",
-    "Tullahoma, TN",
-    "Manchester, TN",
-    "Sewanee, TN",
-    "Cowan, TN",
-    "Estill Springs, TN",
-    "Huntland, TN",
-    "Monteagle, TN",
-    "Belvidere, TN",
-    "Sherwood, TN",
-    "Beechgrove, TN",
-    "Hillsboro, TN",
-    "New Union, TN",
-    "Summitville, TN",
-    "Franklin County, TN",
-    "Coffee County, TN"
-  ]
+  "priceRange":"$$",
+  "description":"Local jeweler for engagement rings, diamond jewelry, repairs, and gifts in Decherd, Tennessee, serving Winchester, Tullahoma, Manchester, Sewanee, Cowan, Estill Springs, Huntland, Monteagle and nearby Franklin County and Coffee County communities.",
+  "areaServed":["Decherd, TN","Winchester, TN","Tullahoma, TN","Manchester, TN","Sewanee, TN","Cowan, TN","Estill Springs, TN","Huntland, TN","Monteagle, TN","Belvidere, TN","Sherwood, TN","Beechgrove, TN","Hillsboro, TN","New Union, TN","Summitville, TN","Franklin County, TN","Coffee County, TN"]
 }
 </script>
 </head>
 <body>
 <div class="wrap">
-  <main class="container" role="main">
-    <header>
-      <div class="mark" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M3.5 9.5 7 3h10l3.5 6.5L12 21 3.5 9.5Z" stroke="url(#g1)" stroke-width="1.4"/>
-          <path d="M7 3l5 6 5-6M3.5 9.5H20.5M12 9v12" stroke="url(#g2)" stroke-width="1.1"/>
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#9ee8ff"/><stop offset="1" stop-color="#e5f7ff"/></linearGradient>
-            <linearGradient id="g2" x1="24" y1="0" x2="0" y2="24"><stop stop-color="#b6f0ff"/><stop offset="1" stop-color="#9ee8ff"/></linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <h1>diamonds for you</h1>
-      <p class="tag">Decherd’s jewelry store for engagement rings, diamond jewelry, repairs, and gifts.</p>
-    </header>
-
-    <section class="hero" aria-label="Featured images">
-      <div class="carousel" data-images='["Winter.png","Swirl.png","hero.png","TanzaniteRing.png","OpalDiamondHalo.png","OpalDiamondElegance.png"]'></div>
-      <template class="pholder">
-        <svg class="placeholder" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3.5 9.5 7 3h10l3.5 6.5L12 21 3.5 9.5Z" fill="#11131a" stroke="#2a2e39" stroke-width="1.2"/>
-          <path d="M7 3l5 6 5-6M3.5 9.5H20.5M12 9v12" stroke="#2f3542" stroke-width="1.1"/>
-        </svg>
-      </template>
-    </section>
-
-    <div class="cta">
-      <a class="btn"
-         href="https://diamfy.jewelershowcase.com/"
-         target="_blank"
-         rel="noopener noreferrer">
-        Browse Jewelry
-      </a>
-    </div>
-
-    <footer>
-      <div class="grid">
-        <div class="label">Address</div>
-        <address>2120 Decherd Blvd, Decherd, TN 37324</address>
-        <div class="label">Phone</div>
-        <div><a href="tel:+19319674028" rel="nofollow">(931) 967-4028</a></div>
-      </div>
-
-      <div class="hours">
-        <div class="label">Hours</div>
-        <table aria-label="Store hours">
-          <tr><td>Monday</td><td>9 AM–5:30 PM</td></tr>
-          <tr><td>Tuesday</td><td>9 AM–5:30 PM</td></tr>
-          <tr><td>Wednesday</td><td>9 AM–1:00 PM</td></tr>
-          <tr><td>Thursday</td><td>9 AM–5:30 PM</td></tr>
-          <tr><td>Friday</td><td>9 AM–5:30 PM</td></tr>
-          <tr><td>Saturday</td><td>Closed</td></tr>
-          <tr><td>Sunday</td><td>Closed</td></tr>
-        </table>
-      </div>
-
-      <div class="cta">
-        <a class="btn" href="tel:+19319674028">Call now</a>
-        <a class="btn alt" href="https://maps.google.com/?q=2120+Decherd+Blvd,+Decherd,+TN+37324" rel="noopener">Directions</a>
-      </div>
-    </footer>
-  </main>
+<main class="container" role="main">
+<header>
+<div class="mark" aria-hidden="true">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M3.5 9.5 7 3h10l3.5 6.5L12 21 3.5 9.5Z" stroke="url(#g1)" stroke-width="1.4"/>
+<path d="M7 3l5 6 5-6M3.5 9.5H20.5M12 9v12" stroke="url(#g2)" stroke-width="1.1"/>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#9ee8ff"/><stop offset="1" stop-color="#e5f7ff"/></linearGradient><linearGradient id="g2" x1="24" y1="0" x2="0" y2="24"><stop stop-color="#b6f0ff"/><stop offset="1" stop-color="#9ee8ff"/></linearGradient></defs>
+</svg>
 </div>
-
+<h1>diamonds for you</h1>
+<p class="tag">Decherd’s jewelry store for engagement rings, diamond jewelry, repairs, and gifts.</p>
+</header>
+<section class="hero" aria-label="Featured images">
+<div class="carousel" data-images='["Winter.png","Swirl.png","hero.png","TanzaniteRing.png","OpalDiamondHalo.png","OpalDiamondElegance.png"]'>
+<svg class="slide active" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="diamonds for you — Timeless Beauty. Exceptional Jewelry.">
+<defs>
+<radialGradient id="intro-bg"><stop stop-color="#253344"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
+<linearGradient id="intro-gem" x2="1" y2="1"><stop stop-color="#e5f7ff"/><stop offset="1" stop-color="#83cce5"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#intro-bg)"/>
+<rect x="18" y="18" width="764" height="414" rx="12" fill="none" stroke="#a5eaff" stroke-opacity=".24"/>
+<g transform="translate(340 66) scale(5)" fill="none" stroke="url(#intro-gem)" stroke-linejoin="round">
+<path d="M3.5 9.5 7 3h10l3.5 6.5L12 21 3.5 9.5Z" stroke-width=".65"/>
+<path d="M7 3l5 6.5L17 3M3.5 9.5H20.5M7 3l1 6.5L12 21l4-11.5L17 3" stroke-width=".4"/>
+</g>
+<text x="400" y="255" text-anchor="middle" fill="#f4f5f7" font-family="Georgia,serif" font-size="54">diamonds for you</text>
+<path d="M310 284H490" stroke="#a5eaff" stroke-opacity=".65"/>
+<text x="400" y="325" text-anchor="middle" fill="#c7e4ef" font-family="Georgia,serif" font-size="23">Timeless Beauty. Exceptional Jewelry.</text>
+</svg>
+</div>
+</section>
+<div class="cta"><a class="btn" href="https://diamfy.jewelershowcase.com/" target="_blank" rel="noopener noreferrer">Browse Jewelry</a></div>
+<footer>
+<div class="grid"><div class="label">Address</div><address>2120 Decherd Blvd, Decherd, TN 37324</address><div class="label">Phone</div><div><a href="tel:+19319674028" rel="nofollow">(931) 967-4028</a></div></div>
+<div class="hours"><div class="label">Hours</div><table aria-label="Store hours">
+<tr><td>Monday</td><td>9 AM–5:30 PM</td></tr><tr><td>Tuesday</td><td>9 AM–5:30 PM</td></tr><tr><td>Wednesday</td><td>9 AM–1:00 PM</td></tr><tr><td>Thursday</td><td>9 AM–5:30 PM</td></tr><tr><td>Friday</td><td>9 AM–5:30 PM</td></tr><tr><td>Saturday</td><td>Closed</td></tr><tr><td>Sunday</td><td>Closed</td></tr>
+</table></div>
+<div class="cta"><a class="btn" href="tel:+19319674028">Call now</a><a class="btn alt" href="https://maps.google.com/?q=2120+Decherd+Blvd,+Decherd,+TN+37324" rel="noopener">Directions</a></div>
+</footer>
+</main>
+</div>
 <script>
-document.addEventListener("DOMContentLoaded",function(){
-  var c=document.querySelector(".carousel");
-  if(!c)return;
-  var ph=c.parentElement.querySelector(".pholder");
-  var imgs=JSON.parse(c.getAttribute("data-images")||"[]");
-  if(!imgs.length)return;
-  imgs.forEach(function(src,i){
-    var el=new Image();
-    el.alt="Diamond jewelry showcase for Diamonds For You";
-    el.onerror=function(){ if(ph) this.replaceWith(ph.content.cloneNode(true)); };
-    el.src=src;
-    if(i===0) el.classList.add("active");
-    c.appendChild(el);
-  });
-  var intervalAttr=c.getAttribute("data-interval");
-  var interval=parseInt(intervalAttr,10);
-  if(isNaN(interval)) interval=3000;
-  var index=0;
-  setInterval(function(){
-    var slides=c.querySelectorAll("img, .placeholder");
-    if(!slides.length)return;
-    slides.forEach(function(s){ s.classList.remove("active"); });
-    index=(index+1)%slides.length;
-    slides[index].classList.add("active");
-  },interval);
-});
+(function(){
+  const c=document.querySelector('.carousel');
+  const slides=[c.querySelector('.active')];
+  const sources=JSON.parse(c.dataset.images);
+  let current=0;
+  async function loadImages(){
+    for(const src of sources){
+      const img=new Image();
+      img.className='slide';
+      img.alt='Diamond jewelry showcase for Diamonds For You';
+      img.decoding='async';
+      try{
+        await new Promise((resolve,reject)=>{
+          img.onload=resolve;
+          img.onerror=reject;
+          img.src=src;
+        });
+        if(img.decode) await img.decode();
+        c.appendChild(img);
+        slides.push(img);
+      }catch(error){ /* Keep the current slide if an image fails. */ }
+    }
+  }
+  function advance(){
+    if(slides.length<2)return;
+    const next=(current+1)%slides.length;
+    const previous=slides[current];
+    previous.classList.add('outgoing');
+    previous.classList.remove('active');
+    slides[next].classList.add('active');
+    current=next;
+    setTimeout(()=>previous.classList.remove('outgoing'),650);
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    loadImages();
+    setInterval(advance,3000);
+  }));
+})();
 </script>
 </body>
 </html>
