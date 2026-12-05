@@ -30,6 +30,8 @@ h1{margin:6px 0 4px;font-size:clamp(1.9rem,3.6vw,2.6rem);text-transform:lowercas
 .hero{margin:18px auto 20px;width:min(100%,var(--maxw));aspect-ratio:16/9;max-height:64vh;border-radius:var(--radius);overflow:hidden;background:#101218}
 .carousel{position:relative;width:100%;height:100%;isolation:isolate}
 .carousel .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;opacity:0;transition:opacity .6s ease;z-index:0}
+.carousel .opening{display:grid;place-items:center;padding:8%;text-align:center;background:radial-gradient(ellipse at center,#26313b 0%,#151a22 52%,#101218 100%);container-type:inline-size}
+.opening span{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.6rem,7.5cqi,3.8rem);font-weight:400;font-style:italic;line-height:1.2;letter-spacing:-.025em;color:#f4f5f7;text-wrap:balance}
 .carousel .active{opacity:1;z-index:1}
 .carousel .outgoing{opacity:1;z-index:0}
 @media(prefers-reduced-motion:reduce){.carousel .slide{transition:none}}
@@ -45,13 +47,7 @@ address{font-style:normal}
 .btn{padding:.72rem 1rem;border-radius:14px;text-decoration:none;font-weight:600;color:#0b0b0d;background:linear-gradient(135deg,#c7f2ff 0%,#a5eaff 100%)}
 .btn.alt{color:var(--fg);background:#171a22;border:1px solid #272b34}
 
-.hero[hidden]{display:none}
-.hero{aspect-ratio:2/1;max-height:42vh;margin:20px auto 16px}
-.mark{width:44px;height:44px;margin-bottom:4px}
-.tag{margin-bottom:12px}
-.primary{margin-top:10px}
 .grid a{color:#a5eaff}
-@media(max-width:540px){.hero{aspect-ratio:16/9;max-height:none}.container{padding-top:16px}}
 </style>
 <script type="application/ld+json">
 {
@@ -85,12 +81,13 @@ address{font-style:normal}
 <h1>diamonds for you</h1>
 <p class="tag">Decherd’s jewelry store for engagement rings, diamond jewelry, repairs, and gifts.</p>
 </header>
-<div class="cta primary"><a class="btn" href="https://diamfy.jewelershowcase.com/" target="_blank" rel="noopener noreferrer">Browse Jewelry</a></div>
-<section class="hero" aria-label="Featured images" hidden>
+<section class="hero" aria-label="Featured images">
 <div class="carousel" data-images='["Winter.png","Swirl.png","hero.png","TanzaniteRing.png","OpalDiamondHalo.png","OpalDiamondElegance.png"]'>
-
+<div class="slide opening active"><span>Find something beautiful...</span></div>
 </div>
 </section>
+<div class="cta"><a class="btn" href="https://diamfy.jewelershowcase.com/" target="_blank" rel="noopener noreferrer">Browse Jewelry</a></div>
+
 
 <footer>
 <div class="grid"><div class="label">Address</div><address>2120 Decherd Blvd, Decherd, TN 37324</address><div class="label">Phone</div><div><a href="tel:+19319674028" rel="nofollow">(931) 967-4028</a></div></div>
@@ -104,8 +101,7 @@ address{font-style:normal}
 <script>
 (function(){
   const c=document.querySelector('.carousel');
-  const slides=[];
-  const hero=c.closest('.hero');
+  const slides=[c.querySelector('.slide.active')];
   const sources=JSON.parse(c.dataset.images);
   let current=0;
   async function loadImages(){
@@ -123,11 +119,6 @@ address{font-style:normal}
         if(img.decode) await img.decode();
         c.appendChild(img);
         slides.push(img);
-        if(slides.length===1){
-          img.classList.add('active');
-          hero.hidden=false;
-          setInterval(advance,3000);
-        }
       }catch(error){ /* Keep the current slide if an image fails. */ }
     }
   }
@@ -141,6 +132,13 @@ address{font-style:normal}
     current=next;
     setTimeout(()=>previous.classList.remove('outgoing'),650);
   }
+  function scheduleNext(){
+    setTimeout(()=>{
+      advance();
+      scheduleNext();
+    }, current===0 ? 1000 : 3000);
+  }
+  scheduleNext();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     loadImages();
   }));
